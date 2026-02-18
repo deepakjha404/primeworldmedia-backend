@@ -10,26 +10,31 @@ A robust RESTful API backend for Prime World Media, built with Node.js and Expre
 - **File Upload & Media Processing** - Image/video upload with automatic optimization and CDN integration
 - **Admin Dashboard API** - Comprehensive admin endpoints for content and user management
 - **Email Notifications** - Automated email system for user engagement and notifications
+- **SMS Integration** - SMS notifications and alerts via Twilio/AWS SNS
 
 ### Additional Features
 - **Role-Based Access Control (RBAC)** - Admin, Editor, and User roles
+- **Internationalization (i18n)** - Multi-language support for global audience
 - **Content Management** - CRUD operations for articles, categories, and tags
 - **Search & Filtering** - Advanced search with pagination and filters
 - **Rate Limiting** - API throttling to prevent abuse
 - **Logging & Monitoring** - Request logging and error tracking
-- **Data Validation** - Input sanitization and validation
+- **Data Validation** - Input sanitization and validation with TypeScript types
 
 ## 🛠️ Tech Stack
 
 - **Runtime:** Node.js (v18+)
+- **Language:** TypeScript
 - **Framework:** Express.js
 - **Database:** MongoDB with Mongoose ODM
 - **Authentication:** JWT (JSON Web Tokens)
 - **File Storage:** AWS S3 / Local Storage / Cloudinary
 - **Email Service:** Nodemailer / SendGrid
+- **SMS Service:** Twilio / AWS SNS
 - **Validation:** Joi / Express-validator
 - **Security:** Helmet, CORS, bcrypt
 - **Image Processing:** Sharp / Multer
+- **Internationalization:** i18n
 - **Documentation:** Swagger / Postman
 - **Testing:** Jest + Supertest
 
@@ -39,8 +44,14 @@ Before you begin, ensure you have the following installed:
 
 - **Node.js** (v18.0.0 or higher)
 - **npm** (v9.0.0 or higher) or **yarn**
+- **TypeScript** (installed globally or as dev dependency)
 - **MongoDB** (v6.0 or higher) - Local or Cloud (MongoDB Atlas)
 - **Git**
+
+**Recommended:**
+- Basic knowledge of TypeScript
+- Postman or similar API testing tool
+- MongoDB Compass for database management
 
 ## 🚀 Getting Started
 
@@ -134,6 +145,8 @@ Before you begin, ensure you have the following installed:
    # or
    yarn dev
    ```
+   
+   The TypeScript files will be automatically compiled and the server will restart on changes.
 
 7. **API will be available at**
    ```
@@ -144,67 +157,74 @@ Before you begin, ensure you have the following installed:
 
 ```
 primeworldmedia-backend/
-├── src/
-│   ├── config/           # Configuration files
-│   │   ├── db.js        # Database connection
-│   │   ├── email.js     # Email configuration
-│   │   └── cloudinary.js # Media storage config
-│   ├── controllers/      # Route controllers
-│   │   ├── authController.js
-│   │   ├── articleController.js
-│   │   ├── userController.js
-│   │   ├── mediaController.js
-│   │   └── adminController.js
-│   ├── models/          # Mongoose models
-│   │   ├── User.js
-│   │   ├── Article.js
-│   │   ├── Category.js
-│   │   ├── Tag.js
-│   │   └── Media.js
-│   ├── routes/          # API routes
-│   │   ├── auth.js
-│   │   ├── articles.js
-│   │   ├── users.js
-│   │   ├── media.js
-│   │   └── admin.js
-│   ├── middleware/      # Custom middleware
-│   │   ├── auth.js      # JWT verification
-│   │   ├── error.js     # Error handler
-│   │   ├── validate.js  # Input validation
-│   │   ├── upload.js    # File upload handler
-│   │   └── roleCheck.js # Role-based access
-│   ├── utils/           # Utility functions
-│   │   ├── sendEmail.js
-│   │   ├── generateToken.js
-│   │   ├── imageProcessor.js
-│   │   └── ApiError.js
-│   ├── validators/      # Validation schemas
-│   │   ├── authValidator.js
-│   │   ├── articleValidator.js
-│   │   └── userValidator.js
-│   ├── seeders/         # Database seeders
-│   │   └── seed.js
-│   └── app.js           # Express app setup
-├── public/
-│   └── uploads/         # Local file uploads
-├── tests/               # Test files
-│   ├── auth.test.js
-│   ├── articles.test.js
-│   └── media.test.js
+├── dist/                # Compiled TypeScript output
+├── lib/                 # Library and shared code
+│   ├── dto/            # Data Transfer Objects
+│   ├── enums/          # Enumerations and constants
+│   ├── http-response/  # HTTP response handlers
+│   ├── i18n/           # Internationalization
+│   ├── mailer/         # Email service configuration
+│   ├── models/         # Database models (Mongoose)
+│   ├── schemas/        # Validation schemas
+│   ├── sms/            # SMS service integration
+│   └── utils/          # Utility functions
+├── node_modules/        # Dependencies
+├── src/                 # Source code
+│   ├── dao/            # Data Access Objects
+│   ├── middlewares/    # Express middlewares
+│   ├── routes/         # API route definitions
+│   ├── static/         # Static files
+│   ├── utils/          # Helper utilities
+│   ├── views/          # View templates (EJS/Pug)
+│   └── index.ts        # Application entry point
+├── uploads/             # Uploaded media files
 ├── .env                 # Environment variables (not in git)
-├── .env.example         # Example env file
-├── .gitignore
-├── server.js            # Server entry point
-├── package.json
-└── README.md
+├── .env.api.example     # Example env file
+├── .gitignore          # Git ignore rules
+├── package-lock.json   # Locked dependencies
+├── package.json        # Project dependencies and scripts
+├── README.md           # This file
+└── tsconfig.json       # TypeScript configuration
 ```
+
+## 🏗️ Architectural Patterns
+
+This project follows several design patterns for better code organization and maintainability:
+
+### DTO (Data Transfer Objects)
+Located in `lib/dto/`, DTOs are used to define the shape of data transferred between layers:
+- Request DTOs: Validate incoming API requests
+- Response DTOs: Structure API responses
+- Ensures type safety and data consistency
+
+### DAO (Data Access Objects)
+Located in `src/dao/`, DAOs abstract database operations:
+- Separates business logic from data access
+- Provides a clean interface for database queries
+- Makes testing and maintenance easier
+
+### Layered Architecture
+```
+Routes → Middlewares → Controllers → DAOs → Models → Database
+```
+
+### Key Features
+- **Type Safety**: Full TypeScript support with strict mode
+- **Validation**: Schema-based validation (Joi/class-validator)
+- **Internationalization**: Multi-language support via i18n
+- **Response Handlers**: Standardized HTTP responses
+- **Error Handling**: Centralized error management
 
 ## 🔧 Available Scripts
 
 ```bash
 # Development
-npm run dev          # Start development server with nodemon
-npm start            # Start production server
+npm run dev          # Start development server with ts-node-dev/nodemon
+npm start            # Start production server (compiled)
+
+# Building
+npm run build        # Compile TypeScript to JavaScript
+npm run watch        # Watch mode compilation
 
 # Database
 npm run seed         # Seed database with sample data
@@ -215,12 +235,13 @@ npm test             # Run tests
 npm run test:watch   # Run tests in watch mode
 npm run test:coverage # Generate coverage report
 
-# Linting
+# Linting & Formatting
 npm run lint         # Run ESLint
 npm run lint:fix     # Fix ESLint errors
+npm run format       # Format code with Prettier
 
-# Production
-npm run build        # Build for production (if using TypeScript)
+# Type checking
+npm run type-check   # Run TypeScript compiler check
 ```
 
 ## 🔐 Authentication
@@ -453,18 +474,46 @@ npm run test:coverage
 3. Configure production MongoDB
 4. Set up AWS S3 or Cloudinary for media
 5. Configure production email service
+6. Build TypeScript files (`npm run build`)
+
+### Manual Deployment
+
+```bash
+# Build TypeScript
+npm run build
+
+# Start production server
+npm start
+```
 
 ### Docker Deployment
 
 Create a `Dockerfile`:
 ```dockerfile
 FROM node:18-alpine
+
 WORKDIR /app
+
+# Copy package files
 COPY package*.json ./
-RUN npm ci --only=production
+COPY tsconfig.json ./
+
+# Install all dependencies (including devDependencies for build)
+RUN npm ci
+
+# Copy source code
 COPY . .
+
+# Build TypeScript
+RUN npm run build
+
+# Remove dev dependencies
+RUN npm prune --production
+
 EXPOSE 5000
-CMD ["npm", "start"]
+
+# Run the compiled code
+CMD ["node", "dist/index.js"]
 ```
 
 Build and run:
@@ -540,6 +589,32 @@ const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100 // limit each IP to 100 requests per windowMs
 });
+```
+
+### TypeScript Configuration
+The project uses TypeScript for type safety and better development experience.
+
+**tsconfig.json** example:
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "lib": ["ES2020"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
 ```
 
 ## 🤝 Contributing
