@@ -591,7 +591,8 @@ Common HTTP Status Codes:
 ## 📞 Support
 
 For support and questions:
-- **Email:** dev@primeworldmedia.com
+- **Email:** kumardeepu75431@gmail.com
+- **Phone:** 8287686207
 - **Documentation:** [API Docs](https://api-docs.primeworldmedia.com)
 - **Issues:** [GitHub Issues](https://github.com/your-org/primeworldmedia-backend/issues)
 
